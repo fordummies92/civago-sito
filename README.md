@@ -1,30 +1,30 @@
-# Civago — Sito Ufficiale
+# Civago — Official Website
 
-Sito web del comune di **Civago**, borgata dell'Alto Appennino Reggiano (Villaminozzo, RE) a 1.200 m s.l.m.
+Website for **Civago**, a hamlet in the high Apennines of Reggio Emilia (Villaminozzo, RE, Italy), at 1,200m above sea level.
 
-🌐 **Online su:** [civago-sito.netlify.app](https://civago-sito.netlify.app)
+🌐 **Live at:** [civago-sito.netlify.app](https://civago-sito.netlify.app)
 
 ---
 
-## Contenuti
+## Contents
 
-- **Homepage** — webcam live (Piazza + Ponte del Dolo), meteo 4 giorni
-- **Scopri** — storia, geografia, la torre dell'Amorotto
-- **Esplora** — 13 sentieri con mappa interattiva
-- **Cultura** — ricettario (19 ricette), poesie, dizionario dialettale
-- **Foto** — 327 immagini scaricate dall'archivio storico
-- **Comunità** — calendario eventi, notizie
+- **Homepage** — live webcams (Piazza + Ponte del Dolo bridge), 4-day weather forecast
+- **Discover** — history, geography, the Amorotto tower
+- **Explore** — 13 hiking trails with an interactive map
+- **Culture** — recipe book (19 recipes), poems, dialect dictionary
+- **Photos** — 327 images from the historical archive
+- **Community** — events calendar, news
 
-## Come aggiornare il sito
+## Updating the site
 
-Per modificare o aggiungere contenuti, contatta chi gestisce il progetto.
-Il sito si aggiorna automaticamente su Netlify ad ogni modifica.
+To edit or add content, contact the project maintainer.
+The site rebuilds automatically on Netlify on every change.
 
-## Tecnologie usate
+## Tech stack
 
-- [Astro](https://astro.build) — generatore di siti statici
-- [Tailwind CSS](https://tailwindcss.com) — stile
-- [Leaflet](https://leafletjs.com) — mappa interattiva sentieri
-- [Open-Meteo](https://open-meteo.com) — meteo gratuito senza API key
-- [Netlify](https://netlify.com) — hosting gratuito
-- [Claude Code](https://claude.ai/code) — progettazione, sviluppo e scraping dei contenuti dal sito originale
+- [Astro](https://astro.build) — static site generator
+- [Tailwind CSS](https://tailwindcss.com) — styling
+- [Leaflet](https://leafletjs.com) — interactive trail map
+- [Open-Meteo](https://open-meteo.com) — free weather data, no API key required
+- [Netlify](https://netlify.com) — free hosting
+- [Claude Code](https://claude.ai/code) — design, development, and content migration from the original site
