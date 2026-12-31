@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import piazza1964 from '../assets/piazza-1964.jpg';
 
 // "fine" è l'ultimo giorno dell'evento (anno-mese-giorno): dal giorno dopo l'evento sparisce da solo
 const eventi = [
@@ -22,38 +24,26 @@ const sezioni = [
 
 <Layout title="Home" description="Civago — la perla verde dell'Alto Appennino emiliano. Webcam live, meteo, sentieri, cultura e tradizioni.">
 
-  <!-- ═══ HERO COMPATTO ═══ -->
-  <section class="relative overflow-hidden hero-section">
-    <div class="absolute inset-0 bg-gradient-to-br from-stone-700 via-green-900 to-stone-900">
-      <!-- Sostituire con foto reale: <img src="/immagini/hero-civago.jpg" class="w-full h-full object-cover" /> -->
-    </div>
-    <div class="hero-overlay absolute inset-0" />
-
-    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-8 pb-6 md:py-16 flex flex-col md:flex-row items-end justify-between gap-6">
-      <div class="fade-up">
-        <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-1 md:mb-2" style="font-family:Georgia,serif">
-          Civago
-        </h1>
-        <p class="hidden md:block text-lg text-white/75 italic mb-6" style="font-family:Georgia">
-          "La perla verde dell'Alto Appennino emiliano"
-        </p>
-        <p class="md:hidden text-sm text-white/65 mb-4">Alto Appennino Reggiano · 1.200 m s.l.m.</p>
-        <div class="flex flex-row gap-2">
-          <a href="/esplora" class="btn-primary text-sm py-2 px-4">🥾 Sentieri</a>
-          <a href="/scopri" class="btn-outline text-sm py-2 px-4" style="border-color:white;color:white">Il paese</a>
-          <a href="#webcam" class="btn-outline text-sm py-2 px-4" style="border-color:white;color:white">📷 Webcam</a>
+  <!-- ═══ APERTURA: la piazza nel 1964, e poco sotto la webcam della piazza oggi ═══ -->
+  <section class="apertura">
+    <div class="max-w-6xl mx-auto px-5 md:px-6 py-7 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-12">
+      <div>
+        <h1 class="text-5xl md:text-7xl font-bold text-white leading-none mb-3">Civago</h1>
+        <p class="motto text-lg italic mb-6">"La perla verde dell'Alto Appennino emiliano"</p>
+        <div class="flex flex-wrap gap-2">
+          <a href="/esplora" class="pulsante pieno">Sentieri</a>
+          <a href="/scopri" class="pulsante">Il paese</a>
+          <a href="#webcam" class="pulsante">Webcam</a>
         </div>
+        <!-- Sul telefono il meteo è già nel riquadro subito sotto -->
+        <p class="motto hidden md:block mt-6"><span data-meteo="temp">--°C</span> <span data-meteo="desc">Caricamento…</span></p>
       </div>
 
-      <!-- Meteo inline nell'hero — visibile solo su desktop -->
-      <div class="hidden md:flex flex-shrink-0 rounded-2xl px-5 py-4 items-center gap-4" style="background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15)">
-        <div class="text-4xl" data-meteo="icona">⏳</div>
-        <div>
-          <div class="text-2xl font-bold text-white" data-meteo="temp">--°C</div>
-          <div class="text-white/70 text-sm" data-meteo="desc">Caricamento…</div>
-          <div class="text-white/50 text-xs mt-0.5">Civago, ora</div>
-        </div>
-      </div>
+      <figure class="cartolina">
+        <Image src={piazza1964} alt="Cartolina a colori: la piazza di Civago piena di auto d'epoca, con le case e il monte sullo sfondo"
+          widths={[400, 560, 800, 1120]} sizes="(min-width: 768px) 544px, calc(100vw - 56px)" loading="eager" fetchpriority="high" />
+        <figcaption>La piazza nel 1964</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -275,6 +265,29 @@ e gioca in mezzo al verde a nascondino.
 
 </Layout>
 
+<style>
+  .apertura { background: #1d3410; }
+  .motto { color: #eef2ea; }
+  .pulsante {
+    padding: 0.65rem 1.1rem;
+    border: 2px solid white;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: white;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .pulsante.pieno, .pulsante:hover { background: white; color: var(--verde-bosco); }
+  .pulsante.pieno:hover { background: var(--beige-scuro); }
+  .pulsante:focus-visible { outline: 3px solid var(--verde-chiaro); outline-offset: 2px; }
+  .cartolina { width: 100%; background: white; padding: 0.5rem; box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
+  .cartolina img { display: block; width: 100%; height: auto; }
+  .cartolina figcaption { padding: 0.45rem 0.25rem 0; font-size: 0.875rem; color: #444; }
+  @media (min-width: 768px) { .cartolina { flex: 0 1 35rem; } }
+</style>
+
 <script>
 // ═══ EVENTI — nasconde quelli già passati ═══
 const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
@@ -312,8 +325,9 @@ async function caricaMeteo() {
       45:'Nebbia',48:'Nebbia con brina',
       51:'Pioviggine',53:'Pioviggine',55:'Pioggia debole',
       61:'Pioggia',63:'Pioggia',65:'Pioggia intensa',
-      71:'Neve',73:'Neve',75:'Nevicata intensa',
+      71:'Neve',73:'Neve',75:'Nevicata intensa',77:'Nevischio',
       80:'Rovesci',81:'Rovesci',82:'Rovesci intensi',
+      85:'Rovesci di neve',86:'Rovesci di neve intensi',
       95:'Temporale',96:'Temporale con grandine',99:'Temporale forte',
     };
     const icona = (c: number) => wmoIcons[c] ?? '🌡️';
