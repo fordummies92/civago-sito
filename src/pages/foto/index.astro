@@ -132,7 +132,7 @@ const totaleFoto = gruppiConFoto.reduce((sum, g) =>
   sum + g.gallerie.reduce((s2, gal) => s2 + gal.immagini.length, 0), 0);
 ---
 
-<Layout title="Archivio Fotografico" description="Oltre 300 fotografie di Civago: paesaggi, Mangialonga, Via Costa, natura, eventi culturali.">
+<Layout title="Archivio Fotografico" description={`${totaleFoto} fotografie di Civago: paesaggi, Mangialonga, Via Costa, natura, eventi culturali.`}>
 
   <!-- Hero -->
   <div style="background: linear-gradient(135deg, #1a1a2e, #2D5016)" class="py-14 px-4 text-white">

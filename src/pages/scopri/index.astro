@@ -22,7 +22,7 @@ import Layout from '../../layouts/Layout.astro';
       <div class="prose-civago">
         <h2>Chi siamo</h2>
         <p>
-          <strong>Civago</strong> è un piccolo paese dell'Alto Appennino emiliano, situato nel comune di <strong>Villaminozzo (Reggio Emilia)</strong>, a circa 1.200 metri sul livello del mare. Si trova nel tratto più alto della valle del Dolo, ultimo centro abitato prima delle zone protette del <strong>Parco Nazionale Appennino Tosco-Emiliano</strong>.
+          <strong>Civago</strong> è un piccolo paese dell'Alto Appennino emiliano, situato nel comune di <strong>Villaminozzo (Reggio Emilia)</strong>, a 1.016 metri sul livello del mare. Si trova nel tratto più alto della valle del Dolo, ultimo centro abitato prima delle zone protette del <strong>Parco Nazionale Appennino Tosco-Emiliano</strong>.
         </p>
         <p>
           Storicamente Civago era un punto di sosta obbligato lungo i percorsi commerciali e di pellegrinaggio che collegavano l'Emilia alla Garfagnana e a Lucca. La <em>Via delle Forbici</em> — l'antico valico — era percorsa da mercanti, pellegrini e pastori per secoli.
@@ -55,10 +55,10 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Dati in evidenza -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
       {[
-        { numero: "1.200 m", label: "Altitudine" },
+        { numero: "1.016 m", label: "Altitudine" },
         { numero: "XIII sec.", label: "Prime attestazioni scritte" },
         { numero: "13", label: "Sentieri escursionistici" },
-        { numero: "500+", label: "Foto storiche archiviate" },
+        { numero: "916", label: "Foto storiche archiviate" },
       ].map(d => (
         <div class="card p-5 text-center">
           <div class="text-2xl font-bold mb-1" style="color:var(--verde-bosco)">{d.numero}</div>
@@ -124,13 +124,13 @@ import Layout from '../../layouts/Layout.astro';
 // Mappa arrivo
 function initMappaArrivo() {
   if (typeof L === 'undefined') { setTimeout(initMappaArrivo, 200); return; }
-  const m = L.map('mappa-arrivo').setView([44.274, 10.407], 13);
+  const m = L.map('mappa-arrivo').setView([44.254, 10.475], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap'
   }).addTo(m);
-  L.marker([44.274, 10.407])
+  L.marker([44.254, 10.475])
     .addTo(m)
-    .bindPopup('<b>Civago</b><br>1.200 m s.l.m.<br>Villaminozzo (RE)')
+    .bindPopup('<b>Civago</b><br>1.016 m s.l.m.<br>Villaminozzo (RE)')
     .openPopup();
 }
 document.addEventListener('DOMContentLoaded', initMappaArrivo);
