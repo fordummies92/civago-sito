@@ -1,16 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const eventi = [
-  { mese: "Luglio", giorno: "1–31", anno: "2025", titolo: "Estate a Civago", tipo: "estate", desc: "Escursioni guidate, serate in piazza, concerti e degustazioni. Il programma completo verrà aggiornato a giugno.", icona: "☀️" },
-  { mese: "Agosto", giorno: "15", anno: "2025", titolo: "Ferragosto in piazza", tipo: "festa", desc: "Cena comunitaria e musica in piazza. Portate qualcosa da mangiare per tutti!", icona: "🎉" },
-  { mese: "Settembre", giorno: "28", anno: "2025", titolo: "Festa del Fungo 2025", tipo: "sagra", desc: "La tradizionale sagra del fungo porcino dell'Alto Appennino. Degustazioni, stand gastronomici e musica.", icona: "🍄" },
-  { mese: "Ottobre", giorno: "12", anno: "2025", titolo: "Castagnata 2025", tipo: "sagra", desc: "Caldarroste e vin brulé in piazza con tutta la comunità. Tradizione che si ripete ogni anno.", icona: "🌰" },
-  { mese: "Dicembre", giorno: "6", anno: "2025", titolo: "Befana e Biscotti Befanini", tipo: "tradizione", desc: "I bambini aspettano la Befana per il tradizionale giro del paese con i biscotti befanini.", icona: "🧹" },
-  { mese: "Febbraio", giorno: "", anno: "2026", titolo: "Carnevale di Civago", tipo: "tradizione", desc: "Maschere, fritell e il tradizionale giro delle case con gli auguri. Come vuole la tradizione dell'Appennino.", icona: "🎭" },
-  { mese: "Marzo", giorno: "", anno: "2026", titolo: "Sci alpino — finali", tipo: "sport", desc: "Le finali del campionato provinciale sulle piste di Civago. Segui i risultati del locale sci club.", icona: "⛷️" },
-  { mese: "Maggio", giorno: "", anno: "2026", titolo: "Il Maggio Cantato", tipo: "cultura", desc: "La tradizione teatrale dell'Appennino: spettacolo di teatro popolare a ciclo annuale.", icona: "🎭" },
-];
+type Evento = { mese: string; giorno: string; anno: string; titolo: string; tipo: string; desc: string; icona: string };
+
+// Per aggiungere un evento, una riga così:
+// { mese: "Ottobre", giorno: "10", anno: "2027", titolo: "Castagnata", tipo: "sagra", desc: "Caldarroste in piazza.", icona: "🌰" },
+// Aggiungilo anche in src/pages/index.astro, che ha il suo elenco.
+const eventi: Evento[] = [];
 
 const notizie = [
   {
@@ -79,8 +75,8 @@ const tipoColori: Record<string, string> = {
 
     <!-- ═══ CALENDARIO EVENTI ═══ -->
     <section id="calendario" class="mb-16 scroll-mt-24">
-      <h2 class="section-title mb-1">📅 Calendario eventi 2025–2026</h2>
-      <p class="section-subtitle">Le date da segnare sul calendario</p>
+      <h2 class="section-title mb-1">📅 Calendario eventi</h2>
+      <p class="section-subtitle">{eventi.length ? "Le date da segnare sul calendario" : "Nessun evento in programma al momento."}</p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {eventi.map(e => (
@@ -172,7 +168,7 @@ const tipoColori: Record<string, string> = {
         <div class="space-y-2 text-sm text-stone-600">
           <p>📧 <a href="mailto:info@civago.it" class="underline" style="color:var(--verde-salvia)">info@civago.it</a></p>
           <p>🌐 <a href="https://www.civago.it" target="_blank" class="underline" style="color:var(--verde-salvia)">www.civago.it</a></p>
-          <p>🏔️ Civago, Comune di Villaminozzo (RE)</p>
+          <p>🏔️ Civago, Comune di Villa Minozzo (RE)</p>
         </div>
       </div>
       <div class="card p-6">
