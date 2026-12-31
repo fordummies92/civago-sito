@@ -97,6 +97,7 @@ body {
 }
 
 .badge {
+  width: fit-content; /* larga quanto il testo, non quanto la pagina */
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.2rem 0.7rem;
@@ -106,6 +107,7 @@ body {
   background-color: var(--beige-scuro);
   color: var(--marrone-scuro);
 }
+.text-center > .badge { margin-inline: auto; }
 
 .prose-civago {
   max-width: 46rem;
