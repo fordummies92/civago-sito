@@ -16,7 +16,7 @@ const prossimo = eventi.find(e => e.fine >= oggi);
 
 const sezioni = [
   { icon: "🏔️", titolo: "Scopri Civago", desc: "Storia, geografia e tutto quello che c'è da sapere sul paese", href: "/scopri", colore: "#2D5016" },
-  { icon: "🥾", titolo: "Esplora i Sentieri", desc: "13 itinerari tra borgate, castagneti e panorami mozzafiato", href: "/esplora", colore: "#6B8F3C" },
+  { icon: "🥾", titolo: "Esplora i Sentieri", desc: "13 itinerari tra borgate, castagneti e panorami mozzafiato", href: "/esplora", colore: "#527029" },
   { icon: "🍄", titolo: "Cultura & Tradizioni", desc: "Ricette antiche, poesie, dialetto e storia millenaria", href: "/cultura", colore: "#8B6914" },
   { icon: "📸", titolo: "Archivio Fotografico", desc: "500+ foto storiche, gallerie e cartoline d'epoca dal 1929", href: "/foto", colore: "#4A7C59" },
 ];
@@ -51,7 +51,7 @@ const sezioni = [
   <!-- WEBCAM + METEO 4 GIORNI — PRIMA SEZIONE VERA          -->
   <!-- "Prima di venire su, controlla com'è"                  -->
   <!-- ═══════════════════════════════════════════════════════ -->
-  <section id="webcam" style="background: var(--verde-bosco)" class="py-5 md:py-10 px-4">
+  <section id="webcam" style="background: var(--verde-bosco)" class="scroll-mt-16 py-5 md:py-10 px-4">
     <div class="max-w-6xl mx-auto">
 
       <!-- Titolo sezione + meteo mobile inline -->
@@ -59,13 +59,13 @@ const sezioni = [
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-red-400 animate-pulse flex-shrink-0"></span>
           <h2 class="text-base md:text-xl font-bold text-white">Civago in questo momento</h2>
-          <span class="hidden md:inline text-white/50 text-sm">— aggiorna ogni minuto</span>
+          <span class="hidden md:inline text-white/90 text-sm">— aggiorna ogni minuto</span>
         </div>
         <!-- Meteo compatto solo mobile -->
         <div class="flex md:hidden items-center gap-2 rounded-xl px-3 py-1.5" style="background:rgba(255,255,255,0.12)">
           <span class="text-xl" data-meteo="icona">⏳</span>
           <span class="font-bold text-white text-sm" data-meteo="temp">--°C</span>
-          <span class="text-white/60 text-xs" data-meteo="desc"></span>
+          <span class="text-white/90 text-xs" data-meteo="desc"></span>
         </div>
       </div>
 
@@ -77,14 +77,10 @@ const sezioni = [
 
           <!-- Tab selettore webcam -->
           <div class="flex gap-2">
-            <button id="tab-piazza" onclick="selezionaWebcam('piazza')"
-              class="webcam-tab flex-1 py-2 rounded-xl text-xs font-bold text-white transition-all"
-              style="background:rgba(255,255,255,0.25)">
+            <button id="tab-piazza" type="button" aria-pressed="true" onclick="selezionaWebcam('piazza')" class="webcam-tab">
               📷 Piazza di Civago
             </button>
-            <button id="tab-dolo" onclick="selezionaWebcam('dolo')"
-              class="webcam-tab flex-1 py-2 rounded-xl text-xs font-bold transition-all"
-              style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)">
+            <button id="tab-dolo" type="button" aria-pressed="false" onclick="selezionaWebcam('dolo')" class="webcam-tab">
               🌊 Ponte del Dolo
             </button>
           </div>
@@ -93,27 +89,32 @@ const sezioni = [
           <div class="rounded-2xl overflow-hidden shadow-2xl" style="border: 2px solid rgba(255,255,255,0.15)">
             <div class="relative bg-black" style="padding-top: 56.25%">
               <img
-                src="http://www.cmelettroimpianti.it/webcam/civago000M.jpg"
+                src="https://www.cmelettroimpianti.it/webcam/civago000M.jpg"
                 alt="Webcam Civago — live"
                 class="absolute inset-0 w-full h-full object-cover"
                 id="webcam-img"
               />
               <!-- Badge LIVE -->
-              <div class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white" style="background:rgba(220,38,38,0.85)">
+              <div id="webcam-live" class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-white" style="background:#b91c1c">
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
                 LIVE
               </div>
+              <!-- Compare solo se l'immagine non arriva -->
+              <div id="webcam-guasto" role="status" hidden class="absolute inset-0 flex items-center justify-center p-6 text-center text-white" style="background:#1d3410">
+                <p>La webcam non risponde.<br />Riprova tra poco, oppure guarda l'altra.</p>
+              </div>
               <!-- Label posizione -->
-              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs text-white/80" style="background:rgba(0,0,0,0.5)" id="webcam-label">
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-xs text-white" style="background:rgba(0,0,0,0.7)" id="webcam-label">
                 📷 Piazza di Civago
               </div>
             </div>
             <!-- Footer webcam -->
-            <div class="flex items-center justify-between px-4 py-2.5" style="background:rgba(0,0,0,0.4)">
-              <span class="text-white/60 text-xs">Aggiornamento automatico ogni 60 sec.</span>
+            <div class="flex items-center justify-between px-4" style="background:rgba(0,0,0,0.4)">
+              <span class="text-white/90 text-xs">Aggiornamento automatico ogni 60 sec.</span>
               <button
                 id="btn-aggiorna"
-                class="text-xs font-semibold text-white/80 hover:text-white transition-colors flex items-center gap-1"
+                type="button"
+                class="min-h-11 pl-3 text-sm font-semibold text-white hover:underline flex-shrink-0"
               >
                 ↺ Aggiorna ora
               </button>
@@ -129,39 +130,39 @@ const sezioni = [
             <div class="text-5xl" id="m-icona-0">⏳</div>
             <div>
               <div class="text-3xl font-bold text-white" id="m-temp-0">--°C</div>
-              <div class="text-white/70 text-sm mt-0.5" id="m-desc-0">Caricamento…</div>
-              <div class="text-white/50 text-xs mt-1">📅 Oggi a Civago</div>
+              <div class="text-white/90 text-sm mt-0.5" id="m-desc-0">Caricamento…</div>
+              <div class="text-white/90 text-xs mt-1">📅 Oggi a Civago</div>
             </div>
           </div>
 
           <!-- Prossimi 3 giorni — compatti -->
-          <div class="grid grid-cols-3 gap-2 flex-1">
+          <div class="grid grid-cols-3 gap-2 flex-1" id="meteo-giorni">
             {[1,2,3].map(i => (
               <div class="rounded-xl p-3 text-center" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)">
                 <div class="text-2xl mb-1" id={`m-icona-${i}`}>⏳</div>
                 <div class="text-white font-semibold text-sm" id={`m-temp-${i}`}>--</div>
-                <div class="text-white/50 text-xs mt-1" id={`m-giorno-${i}`}>…</div>
+                <div class="text-white/90 text-xs mt-1" id={`m-giorno-${i}`}>…</div>
               </div>
             ))}
           </div>
 
           <!-- Link prossimo evento -->
           <div class="rounded-2xl p-4" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)">
-            <div class="text-white/50 text-xs uppercase tracking-wider mb-1">Prossimo evento</div>
+            <div class="text-white/90 text-xs uppercase tracking-wider mb-1">Prossimo evento</div>
             {eventi.map(e => (
               <div data-prossimo={e.fine} hidden={e !== prossimo}>
                 <div class="font-semibold text-white">{e.icona} {e.titolo}</div>
-                <div class="text-white/60 text-xs mt-0.5">{e.data}</div>
+                <div class="text-white/90 text-xs mt-0.5">{e.data}</div>
               </div>
             ))}
             <div class="text-white text-sm" data-nessun-evento hidden={!!prossimo}>Nessun evento in programma al momento</div>
-            <a href="/comunita#calendario" class="text-xs mt-2 block underline" style="color:var(--verde-chiaro)">
+            <a href="/comunita#calendario" class="min-h-11 flex items-center text-sm text-white underline">
               → Calendario completo
             </a>
           </div>
 
           <!-- Fonte meteo -->
-          <p class="text-white/30 text-xs text-right">
+          <p class="text-white/90 text-xs text-right">
             Fonte: Open-Meteo · 44.274°N 10.407°E
           </p>
         </div>
@@ -197,7 +198,7 @@ const sezioni = [
         </p>
         <a href="/esplora" class="btn-outline" style="border-color:white;color:white">Vedi mappa e sentieri →</a>
       </div>
-      <div class="flex-1 grid grid-cols-3 gap-2 text-white/70 text-sm">
+      <div class="flex-1 grid grid-cols-3 gap-2 text-white/90 text-sm">
         {["Piazza → Lavatoio","Lavatoio → Mulino","Mulino → Lame Piane","Casa dell'Abate → Romita","Via della Garfagnana","Torre dell'Amorotto → Gazzano"].map(s => (
           <div class="rounded-lg px-3 py-2 text-center text-xs" style="background:rgba(255,255,255,0.1)">
             {s}
@@ -282,6 +283,19 @@ e gioca in mezzo al verde a nascondino.
   .pulsante.pieno, .pulsante:hover { background: white; color: var(--verde-bosco); }
   .pulsante.pieno:hover { background: var(--beige-scuro); }
   .pulsante:focus-visible { outline: 3px solid var(--verde-chiaro); outline-offset: 2px; }
+  .webcam-tab {
+    flex: 1;
+    min-height: 2.75rem;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+  }
+  .webcam-tab[aria-pressed="true"] { border-color: white; background: rgba(0,0,0,0.25); }
+  .webcam-tab:focus-visible { outline: 3px solid var(--verde-chiaro); outline-offset: 2px; }
   .cartolina { width: 100%; background: white; padding: 0.5rem; box-shadow: 0 14px 34px rgba(0,0,0,0.4); }
   .cartolina img { display: block; width: 100%; height: auto; }
   .cartolina figcaption { padding: 0.45rem 0.25rem 0; font-size: 0.875rem; color: #444; }
@@ -307,7 +321,8 @@ function scriviMeteo(campo: string, testo: string) {
 async function caricaMeteo() {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=44.274&longitude=10.407&current=temperature_2m,weathercode&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Europe%2FRome&forecast_days=4';
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error(`Meteo: ${res.status}`);
     const data = await res.json();
 
     const wmoIcons: Record<number, string> = {
@@ -361,6 +376,10 @@ async function caricaMeteo() {
     scriviMeteo('icona', '🌡️');
     scriviMeteo('temp', 'N/D');
     scriviMeteo('desc', 'Meteo non disponibile');
+    document.getElementById('m-icona-0')!.textContent = '🌡️';
+    document.getElementById('m-temp-0')!.textContent = 'N/D';
+    document.getElementById('m-desc-0')!.textContent = 'Meteo non disponibile. Riprova più tardi.';
+    document.getElementById('meteo-giorni')!.hidden = true;
   }
 }
 caricaMeteo();
@@ -368,7 +387,7 @@ caricaMeteo();
 // ═══ WEBCAM — due sorgenti con tab ═══
 const webcamSorgenti: Record<string, { url: string; label: string }> = {
   piazza: {
-    url: 'http://www.cmelettroimpianti.it/webcam/civago000M.jpg',
+    url: 'https://www.cmelettroimpianti.it/webcam/civago000M.jpg',
     label: '📷 Piazza di Civago',
   },
   dolo: {
@@ -388,10 +407,7 @@ function selezionaWebcam(id: string) {
 
   // Aggiorna stile tab
   document.querySelectorAll('.webcam-tab').forEach(btn => {
-    const b = btn as HTMLElement;
-    const isActive = b.id === `tab-${id}`;
-    b.style.background = isActive ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.1)';
-    b.style.color = isActive ? 'white' : 'rgba(255,255,255,0.6)';
+    btn.setAttribute('aria-pressed', String(btn.id === `tab-${id}`));
   });
 }
 // Esponi globalmente per onclick inline
@@ -402,6 +418,15 @@ function aggiornaWebcam() {
   const img = document.getElementById('webcam-img') as HTMLImageElement;
   if (img) img.src = `${sorgente.url}?t=${Date.now()}`;
 }
+// Se l'immagine non arriva si vede un avviso, e "LIVE" sparisce
+function statoWebcam(funziona: boolean) {
+  document.getElementById('webcam-guasto')!.hidden = funziona;
+  document.getElementById('webcam-live')!.hidden = !funziona;
+}
+const imgWebcam = document.getElementById('webcam-img') as HTMLImageElement;
+imgWebcam.addEventListener('load', () => statoWebcam(true));
+imgWebcam.addEventListener('error', () => statoWebcam(false));
+if (imgWebcam.complete && !imgWebcam.naturalWidth) statoWebcam(false); // errore arrivato prima di questo script
 setInterval(aggiornaWebcam, 60000);
 document.getElementById('btn-aggiorna')?.addEventListener('click', aggiornaWebcam);
 </script>

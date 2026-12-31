@@ -41,7 +41,7 @@ const nav = [
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
 
       <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 no-underline">
+      <a href="/" class="flex min-h-11 items-center gap-2 no-underline">
         <span class="text-2xl">🌲</span>
         <div>
           <div class="font-bold text-lg leading-tight" style="color:var(--verde-bosco)">Civago</div>
@@ -66,7 +66,7 @@ const nav = [
       </nav>
 
       <!-- Hamburger mobile -->
-      <button id="hamburger" class="md:hidden p-2 rounded-lg" style="color:var(--verde-bosco)" aria-label="Menu">
+      <button id="hamburger" type="button" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg" style="color:var(--verde-bosco)" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
@@ -76,13 +76,13 @@ const nav = [
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobile-menu" class="md:hidden border-t border-stone-200 bg-white px-4 py-4">
-      {nav.map(n => (
-        <a href={n.href} class="block py-2.5 nav-link text-base border-b border-stone-100 last:border-0">
+    <nav id="mobile-menu" aria-label="Menu" class="md:hidden border-t border-stone-200 bg-white px-4 py-4">
+      {[...nav, { label: "News", href: "/comunita#news" }].map(n => (
+        <a href={n.href} class="flex min-h-11 items-center nav-link border-b border-stone-100 last:border-0">
           {n.label}
         </a>
       ))}
-    </div>
+    </nav>
   </header>
 
   <!-- CONTENUTO PAGINA -->
@@ -108,19 +108,19 @@ const nav = [
 
         <div>
           <h4 class="text-white font-semibold mb-3">Sezioni</h4>
-          <ul class="space-y-2 text-sm opacity-80">
+          <ul class="text-sm">
             {nav.map(n => (
-              <li><a href={n.href} class="hover:text-white transition-colors">{n.label}</a></li>
+              <li><a href={n.href} class="inline-flex min-h-11 md:min-h-8 items-center hover:text-white hover:underline">{n.label}</a></li>
             ))}
           </ul>
         </div>
 
         <div>
           <h4 class="text-white font-semibold mb-3">Contatti</h4>
-          <div class="text-sm opacity-80 space-y-2">
-            <p>📧 <a href="mailto:info@civago.it" class="hover:text-white">info@civago.it</a></p>
-            <p>🌐 <a href="https://www.civago.it" class="hover:text-white">www.civago.it</a></p>
-            <p class="mt-4 opacity-60 text-xs">
+          <div class="text-sm">
+            <p>📧 <a href="mailto:info@civago.it" class="inline-flex min-h-11 md:min-h-8 items-center hover:text-white hover:underline">info@civago.it</a></p>
+            <p>🌐 <a href="https://www.civago.it" class="inline-flex min-h-11 md:min-h-8 items-center hover:text-white hover:underline">www.civago.it</a></p>
+            <p class="mt-4 text-xs">
               © {new Date().getFullYear()} Civago — Tutti i diritti riservati
             </p>
           </div>
@@ -134,7 +134,15 @@ const nav = [
     // Mobile menu toggle
     const btn = document.getElementById('hamburger');
     const menu = document.getElementById('mobile-menu');
-    btn?.addEventListener('click', () => menu?.classList.toggle('open'));
+    function apriMenu(aperto: boolean) {
+      menu?.classList.toggle('open', aperto);
+      btn?.setAttribute('aria-expanded', String(aperto));
+    }
+    btn?.addEventListener('click', () => apriMenu(btn.getAttribute('aria-expanded') !== 'true'));
+    menu?.addEventListener('click', e => { if ((e.target as Element).closest('a')) apriMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { apriMenu(false); btn.focus(); }
+    });
   </script>
 
 </body>
