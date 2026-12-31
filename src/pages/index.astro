@@ -2,6 +2,10 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import piazza1964 from '../assets/piazza-1964.jpg';
+import fotoPaese from '../assets/sezione-paese.jpg';
+import fotoSentieri from '../assets/sezione-sentieri.jpg';
+import fotoCultura from '../assets/sezione-cultura.jpg';
+import fotoArchivio from '../assets/sezione-archivio.jpg';
 
 // "fine" è l'ultimo giorno dell'evento (anno-mese-giorno): dal giorno dopo l'evento sparisce da solo
 const eventi = [
@@ -14,11 +18,12 @@ const eventi = [
 const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 const prossimo = eventi.find(e => e.fine >= oggi);
 
+// "punto" è la parte della foto da tenere al centro del ritaglio
 const sezioni = [
-  { icon: "🏔️", titolo: "Scopri Civago", desc: "Storia, geografia e tutto quello che c'è da sapere sul paese", href: "/scopri", colore: "#2D5016" },
-  { icon: "🥾", titolo: "Esplora i Sentieri", desc: "13 itinerari tra borgate, castagneti e panorami mozzafiato", href: "/esplora", colore: "#527029" },
-  { icon: "🍄", titolo: "Cultura & Tradizioni", desc: "Ricette antiche, poesie, dialetto e storia millenaria", href: "/cultura", colore: "#8B6914" },
-  { icon: "📸", titolo: "Archivio Fotografico", desc: "500+ foto storiche, gallerie e cartoline d'epoca dal 1929", href: "/foto", colore: "#4A7C59" },
+  { foto: fotoPaese, punto: "50% 55%", titolo: "Scopri Civago", desc: "Storia, geografia e tutto quello che c'è da sapere sul paese", href: "/scopri", colore: "#2D5016" },
+  { foto: fotoSentieri, punto: "60% 70%", titolo: "Esplora i Sentieri", desc: "13 itinerari tra borgate, castagneti e panorami mozzafiato", href: "/esplora", colore: "#527029" },
+  { foto: fotoCultura, punto: "50% 50%", titolo: "Cultura & Tradizioni", desc: "Ricette antiche, poesie, dialetto e storia millenaria", href: "/cultura", colore: "#8B6914" },
+  { foto: fotoArchivio, punto: "50% 60%", titolo: "Archivio Fotografico", desc: "916 foto storiche, gallerie e cartoline d'epoca dal 1929", href: "/foto", colore: "#4A7C59" },
 ];
 ---
 
@@ -177,12 +182,15 @@ const sezioni = [
       <h2 class="section-title">Cosa trovi su questo sito</h2>
       <p class="section-subtitle">Tutto quello che c'è da sapere, vedere e vivere a Civago</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
       {sezioni.map(s => (
-        <a href={s.href} class="card group block p-6 text-center no-underline">
-          <div class="text-4xl mb-3">{s.icon}</div>
-          <h3 class="font-bold text-lg mb-2 group-hover:underline" style={`color:${s.colore}`}>{s.titolo}</h3>
-          <p class="text-sm text-stone-500 leading-relaxed">{s.desc}</p>
+        <a href={s.href} class="card group block no-underline">
+          <Image src={s.foto} alt="" widths={[300, 450]} sizes="(min-width: 1152px) 270px, (min-width: 768px) 25vw, 50vw"
+            class="block w-full aspect-[4/3] object-cover" style={`object-position:${s.punto}`} />
+          <div class="p-3 md:p-5">
+            <h3 class="font-bold text-lg leading-snug mb-1.5 group-hover:underline" style={`color:${s.colore}`}>{s.titolo}</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">{s.desc}</p>
+          </div>
         </a>
       ))}
     </div>
