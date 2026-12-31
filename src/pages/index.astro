@@ -1,11 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+// "fine" è l'ultimo giorno dell'evento (anno-mese-giorno): dal giorno dopo l'evento sparisce da solo
 const eventi = [
-  { data: "28 Set 2025", titolo: "Festa del Fungo", descrizione: "La tradizionale sagra del fungo porcino dell'Appennino" },
-  { data: "12 Ott 2025", titolo: "Castagnata", descrizione: "Caldarroste e vin brulé in piazza con tutta la comunità" },
-  { data: "Lug–Ago 2025", titolo: "Estate a Civago", descrizione: "Escursioni guidate, concerti e serate in piazza" },
-];
+  { fine: "2025-09-28", icona: "🍄", data: "28 Set 2025", titolo: "Festa del Fungo", descrizione: "La tradizionale sagra del fungo porcino dell'Appennino" },
+  { fine: "2025-10-12", icona: "🌰", data: "12 Ott 2025", titolo: "Castagnata", descrizione: "Caldarroste e vin brulé in piazza con tutta la comunità" },
+  { fine: "2025-08-31", icona: "☀️", data: "Lug–Ago 2025", titolo: "Estate a Civago", descrizione: "Escursioni guidate, concerti e serate in piazza" },
+].sort((a, b) => a.fine.localeCompare(b.fine));
+
+// Il browser rifà questo controllo a ogni visita (script in fondo): il sito può restare online per mesi senza aggiornamenti
+const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+const prossimo = eventi.find(e => e.fine >= oggi);
 
 const sezioni = [
   { icon: "🏔️", titolo: "Scopri Civago", desc: "Storia, geografia e tutto quello che c'è da sapere sul paese", href: "/scopri", colore: "#2D5016" },
@@ -42,10 +47,10 @@ const sezioni = [
 
       <!-- Meteo inline nell'hero — visibile solo su desktop -->
       <div class="hidden md:flex flex-shrink-0 rounded-2xl px-5 py-4 items-center gap-4" style="background:rgba(0,0,0,0.35);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15)">
-        <div class="text-4xl" id="meteo-icona-hero">⏳</div>
+        <div class="text-4xl" data-meteo="icona">⏳</div>
         <div>
-          <div class="text-2xl font-bold text-white" id="meteo-temp-hero">--°C</div>
-          <div class="text-white/70 text-sm" id="meteo-desc-hero">Caricamento…</div>
+          <div class="text-2xl font-bold text-white" data-meteo="temp">--°C</div>
+          <div class="text-white/70 text-sm" data-meteo="desc">Caricamento…</div>
           <div class="text-white/50 text-xs mt-0.5">Civago, ora</div>
         </div>
       </div>
@@ -68,9 +73,9 @@ const sezioni = [
         </div>
         <!-- Meteo compatto solo mobile -->
         <div class="flex md:hidden items-center gap-2 rounded-xl px-3 py-1.5" style="background:rgba(255,255,255,0.12)">
-          <span class="text-xl" id="meteo-icona-hero">⏳</span>
-          <span class="font-bold text-white text-sm" id="meteo-temp-hero">--°C</span>
-          <span class="text-white/60 text-xs" id="meteo-desc-hero"></span>
+          <span class="text-xl" data-meteo="icona">⏳</span>
+          <span class="font-bold text-white text-sm" data-meteo="temp">--°C</span>
+          <span class="text-white/60 text-xs" data-meteo="desc"></span>
         </div>
       </div>
 
@@ -153,8 +158,13 @@ const sezioni = [
           <!-- Link prossimo evento -->
           <div class="rounded-2xl p-4" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)">
             <div class="text-white/50 text-xs uppercase tracking-wider mb-1">Prossimo evento</div>
-            <div class="font-semibold text-white">🍄 {eventi[0].titolo}</div>
-            <div class="text-white/60 text-xs mt-0.5">{eventi[0].data}</div>
+            {eventi.map(e => (
+              <div data-prossimo={e.fine} hidden={e !== prossimo}>
+                <div class="font-semibold text-white">{e.icona} {e.titolo}</div>
+                <div class="text-white/60 text-xs mt-0.5">{e.data}</div>
+              </div>
+            ))}
+            <div class="text-white text-sm" data-nessun-evento hidden={!!prossimo}>Nessun evento in programma al momento</div>
             <a href="/comunita#calendario" class="text-xs mt-2 block underline" style="color:var(--verde-chiaro)">
               → Calendario completo
             </a>
@@ -218,13 +228,14 @@ const sezioni = [
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {eventi.map(e => (
-        <div class="card p-6">
+        <div class="card p-6" data-evento={e.fine} hidden={e.fine < oggi}>
           <div class="badge mb-3">📅 {e.data}</div>
           <h3 class="font-bold text-lg mb-2" style="color:var(--verde-bosco)">{e.titolo}</h3>
           <p class="text-sm text-stone-500">{e.descrizione}</p>
         </div>
       ))}
     </div>
+    <p class="text-stone-600" data-nessun-evento hidden={!!prossimo}>Nessun evento in programma al momento.</p>
   </section>
 
   <!-- ═══ RICETTA IN EVIDENZA ═══ -->
@@ -265,7 +276,21 @@ e gioca in mezzo al verde a nascondino.
 </Layout>
 
 <script>
+// ═══ EVENTI — nasconde quelli già passati ═══
+const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+document.querySelectorAll<HTMLElement>('[data-evento]').forEach(el => { el.hidden = el.dataset.evento! < oggi; });
+let trovato = false;
+document.querySelectorAll<HTMLElement>('[data-prossimo]').forEach(el => {
+  el.hidden = trovato || el.dataset.prossimo! < oggi;
+  if (!el.hidden) trovato = true;
+});
+document.querySelectorAll<HTMLElement>('[data-nessun-evento]').forEach(el => { el.hidden = trovato; });
+
 // ═══ METEO via Open-Meteo ═══
+function scriviMeteo(campo: string, testo: string) {
+  document.querySelectorAll(`[data-meteo="${campo}"]`).forEach(el => { el.textContent = testo; });
+}
+
 async function caricaMeteo() {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=44.274&longitude=10.407&current=temperature_2m,weathercode&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Europe%2FRome&forecast_days=4';
@@ -298,13 +323,10 @@ async function caricaMeteo() {
     const temp = Math.round(cur.temperature_2m);
     const code = cur.weathercode;
 
-    // Hero (mini)
-    const hi = document.getElementById('meteo-icona-hero');
-    const ht = document.getElementById('meteo-temp-hero');
-    const hd = document.getElementById('meteo-desc-hero');
-    if (hi) hi.textContent = icona(code);
-    if (ht) ht.textContent = `${temp}°C`;
-    if (hd) hd.textContent = desc(code);
+    // Riquadri piccoli: uno per computer, uno per telefono
+    scriviMeteo('icona', icona(code));
+    scriviMeteo('temp', `${temp}°C`);
+    scriviMeteo('desc', desc(code));
 
     // Sezione webcam/meteo principale
     const giorni = ['Oggi','Domani','Dopodomani','Tra 3 gg'];
@@ -322,8 +344,9 @@ async function caricaMeteo() {
       if (di) di.textContent = desc(wc); // solo per "oggi"
     }
   } catch (e) {
-    const ht = document.getElementById('meteo-temp-hero');
-    if (ht) ht.textContent = 'N/D';
+    scriviMeteo('icona', '🌡️');
+    scriviMeteo('temp', 'N/D');
+    scriviMeteo('desc', 'Meteo non disponibile');
   }
 }
 caricaMeteo();

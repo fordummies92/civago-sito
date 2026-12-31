@@ -20,9 +20,12 @@ body {
   font-family: 'Georgia', serif;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Georgia', 'Times New Roman', serif;
-  color: var(--verde-bosco);
+/* Nel livello base, così classi come "text-white" possono cambiare il colore del titolo */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--verde-bosco);
+  }
 }
 
 .nav-link {
