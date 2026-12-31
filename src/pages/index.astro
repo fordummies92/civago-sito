@@ -21,7 +21,7 @@ const prossimo = eventi.find(e => e.fine >= oggi);
 // "punto" è la parte della foto da tenere al centro del ritaglio
 const sezioni = [
   { foto: fotoPaese, punto: "50% 55%", titolo: "Scopri Civago", desc: "Storia, geografia e tutto quello che c'è da sapere sul paese", href: "/scopri", colore: "#2D5016" },
-  { foto: fotoSentieri, punto: "60% 70%", titolo: "Esplora i Sentieri", desc: "13 itinerari tra borgate, castagneti e panorami mozzafiato", href: "/esplora", colore: "#527029" },
+  { foto: fotoSentieri, punto: "60% 70%", titolo: "Esplora i Sentieri", desc: "13 percorsi a piedi tra borgate, castagneti e panorami", href: "/esplora", colore: "#527029" },
   { foto: fotoCultura, punto: "50% 50%", titolo: "Cultura & Tradizioni", desc: "Ricette antiche, poesie, dialetto e storia millenaria", href: "/cultura", colore: "#8B6914" },
   { foto: fotoArchivio, punto: "50% 60%", titolo: "Archivio Fotografico", desc: "916 foto storiche, gallerie e cartoline d'epoca dal 1929", href: "/foto", colore: "#4A7C59" },
 ];
@@ -207,7 +207,7 @@ const sezioni = [
         <a href="/esplora" class="btn-outline" style="border-color:white;color:white">Vedi mappa e sentieri →</a>
       </div>
       <div class="flex-1 grid grid-cols-3 gap-2 text-white/90 text-sm">
-        {["Piazza → Lavatoio","Lavatoio → Mulino","Mulino → Lame Piane","Casa dell'Abate → Romita","Via della Garfagnana","Torre dell'Amorotto → Gazzano"].map(s => (
+        {["Piazza → Lavatoio","Lavatoio → Mulino","Mulino → Lame Piane","Casa dell'Abate → Romita","Costetta → Calcinare","Torre dell'Amorotto → Gazzano"].map(s => (
           <div class="rounded-lg px-3 py-2 text-center text-xs" style="background:rgba(255,255,255,0.1)">
             {s}
           </div>

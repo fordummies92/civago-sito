@@ -1,121 +1,80 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+// Percorsi e descrizioni: dalle 13 schede originali di civago.it ("Percorsi nelle borgate").
+// lat/lng: punto di partenza secondo OpenStreetMap. Dove manca, il luogo non è stato trovato: non inventarlo.
+// Distanze, tempi e dislivelli mancano di proposito: le schede non li riportano (tranne il tempo del n. 13).
 const sentieri = [
-  { id: 1, nome: "Dalla piazza al lavatoio", km: "0.8", dislivello: "+30m", difficolta: "Facile", tempo: "20 min", desc: "Un breve percorso dal centro del paese fino all'antico lavatoio, passando per i vicoli storici.", lat: 44.274, lng: 10.407 },
-  { id: 2, nome: "Dal lavatoio al mulino", km: "1.2", dislivello: "+60m", difficolta: "Facile", tempo: "30 min", desc: "Lungo il corso del Dolo fino al vecchio mulino ad acqua, tra ontani e salici.", lat: 44.272, lng: 10.411 },
-  { id: 3, nome: "Dal mulino alle Lame Piane", km: "2.1", dislivello: "+120m", difficolta: "Facile", tempo: "55 min", desc: "Attraverso i castagneti terrazzati fino alle ampie radure delle Lame Piane.", lat: 44.270, lng: 10.415 },
-  { id: 4, nome: "Lame Piane → Casa dell'Abate", km: "1.8", dislivello: "+90m", difficolta: "Medio", tempo: "50 min", desc: "Tra muri a secco e maestà del '700, fino all'antica casa dell'abate.", lat: 44.268, lng: 10.419 },
-  { id: 5, nome: "Casa dell'Abate → La Romita", km: "1.5", dislivello: "+80m", difficolta: "Medio", tempo: "45 min", desc: "Verso il romitaggio, con vista panoramica sulla valle del Dolo.", lat: 44.266, lng: 10.423 },
-  { id: 6, nome: "La Romita → Case di Civago", km: "1.3", dislivello: "-60m", difficolta: "Facile", tempo: "35 min", desc: "Discesa attraverso i borghi sparsi delle Case di Civago.", lat: 44.264, lng: 10.417 },
-  { id: 7, nome: "Case di Civago → Case Giammarco", km: "1.6", dislivello: "+40m", difficolta: "Facile", tempo: "40 min", desc: "Sentiero pianeggiante tra borghi, con bellissime vedute sulle cime.", lat: 44.262, lng: 10.413 },
-  { id: 8, nome: "Case Giammarco → La Costetta", km: "1.9", dislivello: "+110m", difficolta: "Medio", tempo: "55 min", desc: "Salita alla cresta della Costetta, punto panoramico eccezionale.", lat: 44.260, lng: 10.408 },
-  { id: 9, nome: "La Costetta → Le Calcinare", km: "2.2", dislivello: "+80m", difficolta: "Medio", tempo: "60 min", desc: "Verso le antiche calcare dove si produceva calce con i sassi del bosco.", lat: 44.258, lng: 10.402 },
-  { id: 10, nome: "Le Calcinare → Gazzano", km: "3.1", dislivello: "-200m", difficolta: "Medio", tempo: "80 min", desc: "Lungo discesa verso Gazzano attraverso boschi di faggio e abete.", lat: 44.254, lng: 10.395 },
-  { id: 11, nome: "Via della Garfagnana", km: "4.5", dislivello: "+350m", difficolta: "Impegnativo", tempo: "2.5 h", desc: "Il percorso storico verso la Toscana. Mulattiera medievale usata da mercanti e pellegrini.", lat: 44.250, lng: 10.390 },
-  { id: 12, nome: "Via Maremmana — tratto Civago", km: "5.0", dislivello: "+420m", difficolta: "Impegnativo", tempo: "3 h", desc: "Parte dell'antico collegamento con la Maremma, su tracce CAI ufficiali.", lat: 44.248, lng: 10.385 },
-  { id: 13, nome: "Torre dell'Amorotto → Gazzano", km: "3.8", dislivello: "+160m", difficolta: "Medio", tempo: "1.5 h", desc: "Il percorso più storico: dalla torre cilindrica sul Dolo fino a Gazzano.", lat: 44.256, lng: 10.400 },
+  { id: 1, nome: "Dalla piazza al lavatoio", scheda: "dalla-piazza-al-lavatoio", lat: 44.2539, lng: 10.4753, desc: "Da piazza Umberto Monti si scende per un vecchio sentiero con muretti a secco: si passa dalla fontana dell'Amore, da Case Nataloni e da un castagneto da frutto." },
+  { id: 2, nome: "Dal lavatoio al mulino", scheda: "dal-lavatoio-al-mulino", desc: "Si scende verso il Dolo per la strada comunale; dopo il ponticello una deviazione a destra segue il torrente fino al vecchio mulino in sasso, fermo dal 1961." },
+  { id: 3, nome: "Dal mulino alle Lame Piane", scheda: "dal-vecchio-mulino-alle-lame-piane", lat: 44.2514, lng: 10.4745, desc: "Tornati al ponte sul Dolo, si sale nel castagneto lungo l'antica via per la Garfagnana, tra una maestà e tratti ancora lastricati, fino al campo da calcio." },
+  { id: 4, nome: "Dalle Lame Piane a Casa dell'Abate", scheda: "dalle-lame-piane-a-casa-dellabate", lat: 44.2449, lng: 10.4826, desc: "Si visita il nucleo delle Lame Piane, con un fienile dal tetto in paglia, e si riprende la via della Garfagnana salendo dolcemente fino ad Appenninia." },
+  { id: 5, nome: "Da Casa dell'Abate alla Romita", scheda: "da-casa-dellabate-alla-romita", desc: "Da Appenninia si scende tenendosi a monte della strada provinciale, fino alla Romita: case dell'Ottocento, una maestà e castagneti secolari tutt'intorno." },
+  { id: 6, nome: "Dalla Romita a Case di Civago", scheda: "dalla-romita-a-case-di-civago", lat: 44.2473, lng: 10.4766, desc: "Quasi in piano tra castagneti e faggi d'alto fusto, su una via spesso acciottolata; poi si scende al ponte nuovo e si risale a Case di Civago." },
+  { id: 7, nome: "Da Case di Civago a Case Giammarco", scheda: "da-case-di-civago-a-case-giammarco", lat: 44.2498, lng: 10.4673, desc: "Lungo la via Maremmana, il Sentiero dei pastori (CAI 607 nella scheda): si sale piano tra le praterie sotto il Monte Ravino, con ampie viste sulla valle del Dolo." },
+  { id: 8, nome: "Da Case Giammarco alla Costetta", scheda: "da-case-giammarco-alla-costetta", lat: 44.2539, lng: 10.4685, desc: "La scheda lo descrive da Case di Civago, passando per Case Fioravanti: un sentiero lastricato sale dolcemente alla Costetta. È uno dei tratti più panoramici." },
+  { id: 9, nome: "Dalla Costetta alle Calcinare", scheda: "dalla-costetta-alle-calcinare", lat: 44.2555, lng: 10.4738, desc: "Oltre la strada asfaltata si sale tra faggi piegati dal vento e prati da pascolo, fino alla via Maremmana e a due antiche tegge, i ripari dei pastori." },
+  { id: 10, nome: "Dalle Calcinare a Case Cattalini", scheda: "dalle-calcinare-a-case-cattalini", desc: "Si continua sulla via Maremmana, quasi in piano, tra prati, siepi e piccoli fienili, fino alla borgata ottocentesca di Case Cattalini." },
+  { id: 11, nome: "Da Case Cattalini a Ronfrapano", scheda: "da-case-cattalini-a-ronfrapano", lat: 44.2595, lng: 10.4700, desc: "Si scende per i prati e si attraversa un grande castagneto con diversi metati, dove si seccavano le castagne, fino al borgo isolato di Ronfrapano." },
+  { id: 12, nome: "Da Ronfrapano alla piazza", scheda: "da-ronfrapano-alla-piazza", lat: 44.2611, lng: 10.4782, desc: "Due vie per tornare in piazza: il sentiero che scende lungo il torrente Rumale, oppure la strada comunale passando da Costarsa e dalla sua maestà del Settecento." },
+  { id: 13, nome: "Dalla Torre dell'Amorotto a Gazzano", scheda: "dalla-torre-dellamorotto-a-gazzano", lat: 44.2655, lng: 10.4865, tempo: "circa 30 minuti", desc: "Un tratto dell'antica mulattiera tra Civago e Gazzano: dalla torre prima in discesa, poi in piano, con ampie viste sulla valle del Dolo." },
 ];
 
-const coloriDiff: Record<string, string> = {
-  "Facile": "#4A7C59",
-  "Medio": "#8B6914",
-  "Impegnativo": "#B03A2E",
-};
-
-const coloriDiffBg: Record<string, string> = {
-  "Facile": "#d1fae5",
-  "Medio": "#fef3c7",
-  "Impegnativo": "#fee2e2",
-};
-
-const puntiInteresse = [
-  { nome: "Torre dell'Amorotto", lat: 44.260, lng: 10.398, tipo: "storico", desc: "Torre cilindrica medievale sul Dolo, XIII sec." },
-  { nome: "Ospizio di San Leonardo", lat: 44.268, lng: 10.415, tipo: "storico", desc: "Ospizio del XII sec. per pellegrini, ricostruito nel 2004" },
-  { nome: "Rifugio San Leonardo", lat: 44.280, lng: 10.430, tipo: "rifugio", desc: "40 min da Civago, 1.400 m s.l.m." },
-  { nome: "Rifugio Battisti", lat: 44.245, lng: 10.375, tipo: "rifugio", desc: "Il principale rifugio CAI dell'Appennino reggiano" },
-  { nome: "Abetina Reale", lat: 44.252, lng: 10.388, tipo: "natura", desc: "Foresta di abeti rossi, la più estesa dell'Appennino emiliano" },
+const rifugi = [
+  { nome: "Rifugio San Leonardo", lat: 44.2408, lng: 10.4477, desc: "40 minuti da Civago" },
+  { nome: "Rifugio Segheria", lat: 44.2463, lng: 10.4299, desc: "Nell'Abetina Reale" },
+  { nome: "Rifugio Battisti", lat: 44.2618, lng: 10.4127, desc: "Rifugio del CAI, a 1.761 metri" },
 ];
 ---
 
-<Layout title="Esplora — Sentieri e Mappa" description="13 sentieri tra le borgate di Civago: mappa interattiva, tracce GPX e descrizioni dettagliate.">
+<Layout title="Esplora — Sentieri e Mappa" description="13 percorsi a piedi tra le borgate di Civago: mappa dei punti di partenza e descrizioni.">
 
   <!-- Header pagina -->
   <div style="background:var(--verde-bosco)" class="py-16 px-4 text-white">
     <div class="max-w-6xl mx-auto">
       <div class="badge mb-3" style="background:rgba(255,255,255,0.15);color:white">🥾 Escursionismo</div>
       <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">Esplora Civago</h1>
-      <p class="text-white/75 text-lg max-w-xl">
-        13 itinerari a piedi tra borgate, castagneti e panorami sull'Alto Appennino.
-        Sentieri per tutte le difficoltà, da passeggiata a trekking.
+      <p class="text-white/90 text-lg max-w-xl">
+        13 percorsi a piedi tra borgate, castagneti e antiche mulattiere. I primi 12 sono collegati: si parte dalla piazza e ci si ritorna.
       </p>
     </div>
   </div>
 
   <div class="max-w-6xl mx-auto px-4 py-12">
 
-    <!-- ═══ MAPPA INTERATTIVA ═══ -->
+    <!-- ═══ MAPPA ═══ -->
     <div class="mb-12">
       <h2 class="section-title mb-1">🗺️ Mappa dei sentieri</h2>
-      <p class="section-subtitle mb-4">Clicca sui marker per dettagli su sentieri e punti di interesse</p>
+      <p class="section-subtitle mb-4">I numeri segnano da dove parte ogni percorso: toccali per leggere la descrizione</p>
 
-      <div class="card overflow-hidden">
+      <div class="card overflow-hidden scroll-mt-20" id="riquadro-mappa">
         <div id="mappa-civago" style="height: 480px; width: 100%;"></div>
-        <div class="p-4 bg-white flex flex-wrap gap-4 text-sm border-t border-stone-100">
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-green-600 inline-block"></span>Sentiero facile</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-yellow-600 inline-block"></span>Sentiero medio</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>Sentiero impegnativo</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>Rifugio</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-stone-600 inline-block"></span>Punto storico</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>Natura</span>
+        <div class="p-4 bg-white flex flex-wrap gap-x-6 gap-y-2 text-sm border-t border-stone-100">
+          <span class="flex items-center gap-2"><span class="segno segno-sentiero">1</span>Partenza del percorso</span>
+          <span class="flex items-center gap-2"><span class="segno segno-rifugio"></span>Rifugio (rimpicciolisci la mappa per vederli)</span>
         </div>
       </div>
+      <p class="text-sm text-stone-600 leading-relaxed mt-4 max-w-3xl">
+        La mappa mostra solo i punti di partenza, non il tracciato: non basta per orientarsi.
+        Le descrizioni riassumono le schede storiche di civago.it e i sentieri possono essere cambiati: prima di partire chiedi in paese.
+        Le partenze dei percorsi 2, 5 e 10 non sono ancora sulla mappa.
+      </p>
     </div>
 
-    <!-- ═══ RICERCA SENTIERI ═══ -->
-    <div class="mb-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-      <h2 class="section-title mb-0">I 13 sentieri</h2>
-      <div class="flex gap-2 flex-wrap">
-        <button class="filtro-btn active px-4 py-2 rounded-full text-sm font-medium transition-all" data-filtro="tutti">Tutti</button>
-        <button class="filtro-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filtro="Facile">🟢 Facile</button>
-        <button class="filtro-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filtro="Medio">🟡 Medio</button>
-        <button class="filtro-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filtro="Impegnativo">🔴 Impegnativo</button>
-      </div>
-    </div>
-
-    <!-- Lista sentieri -->
-    <div id="lista-sentieri" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
+    <!-- ═══ PERCORSI ═══ -->
+    <h2 class="section-title" style="margin-bottom:1.5rem">I 13 percorsi</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-16">
       {sentieri.map(s => (
-        <div
-          class="card p-5 sentiero-card"
-          data-difficolta={s.difficolta}
-          data-lat={s.lat}
-          data-lng={s.lng}
-        >
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <h3 class="font-bold text-base leading-snug" style="color:var(--verde-bosco)">{s.id}. {s.nome}</h3>
-            <span
-              class="badge flex-shrink-0 text-xs px-2 py-1"
-              style={`background:${coloriDiffBg[s.difficolta]};color:${coloriDiff[s.difficolta]}`}
-            >
-              {s.difficolta}
-            </span>
+        <div class="card p-5 flex flex-col">
+          <h3 class="font-bold text-lg leading-snug mb-2" style="color:var(--verde-bosco)">{s.id}. {s.nome}</h3>
+          <p class="text-stone-600 leading-relaxed mb-2">{s.desc}</p>
+          {s.tempo && <p class="text-sm text-stone-600 mb-2"><strong>Tempo:</strong> {s.tempo}</p>}
+          <div class="flex flex-wrap gap-x-6 mt-auto">
+            {s.lat && (
+              <button type="button" class="azione centramappa-btn" data-nome={s.nome}>Mostra sulla mappa</button>
+            )}
+            <a class="azione" href={`https://www.civago.it/percorsi-nelle-borgate/${s.scheda}.html`} target="_blank" rel="noopener" aria-label={`Scheda originale: ${s.nome}`}>Scheda originale</a>
           </div>
-          <p class="text-sm text-stone-500 mb-3 leading-relaxed">{s.desc}</p>
-          <div class="flex gap-4 text-xs text-stone-400 font-medium">
-            <span>📍 {s.km} km</span>
-            <span>⬆️ {s.dislivello}</span>
-            <span>⏱️ {s.tempo}</span>
-          </div>
-          <button
-            class="mt-3 text-xs font-semibold centramappa-btn"
-            style="color:var(--verde-salvia)"
-            data-lat={s.lat}
-            data-lng={s.lng}
-            data-nome={s.nome}
-          >
-            📍 Mostra sulla mappa
-          </button>
         </div>
       ))}
     </div>
@@ -124,17 +83,20 @@ const puntiInteresse = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
       <div class="card p-6">
         <h3 class="font-bold text-lg mb-3" style="color:var(--verde-bosco)">⛰️ Rifugi</h3>
-        <ul class="text-sm text-stone-600 space-y-2">
-          <li><strong>Rifugio San Leonardo</strong> — 40 min da Civago, 1.400 m</li>
-          <li><strong>Rifugio Segheria</strong> — Abetina Reale, strada forestale</li>
-          <li><strong>Rifugio Battisti</strong> — principale CAI dell'Appennino</li>
+        <ul class="text-sm text-stone-600">
+          {rifugi.map(r => (
+            <li class="mb-1">
+              <strong>{r.nome}</strong><br />{r.desc}<br />
+              <button type="button" class="azione centramappa-btn" data-nome={r.nome} aria-label={`Mostra sulla mappa: ${r.nome}`}>Mostra sulla mappa</button>
+            </li>
+          ))}
         </ul>
       </div>
       <div class="card p-6">
-        <h3 class="font-bold text-lg mb-3" style="color:var(--verde-bosco)">🎎 Area pesca</h3>
+        <h3 class="font-bold text-lg mb-3" style="color:var(--verde-bosco)">🎣 Area pesca</h3>
         <p class="text-sm text-stone-600 leading-relaxed">
           Lungo il Torrente Dolo è presente un'<strong>area di pesca regolamentata</strong> con trote.
-          Informazioni e permessi: <a href="http://www.torrentedolo.it" target="_blank" class="underline" style="color:var(--verde-salvia)">torrentedolo.it</a>
+          Informazioni e permessi: <a href="http://www.torrentedolo.it" target="_blank" class="underline" style="color:var(--verde-bosco)">torrentedolo.it</a>
         </p>
       </div>
       <div class="card p-6">
@@ -148,90 +110,65 @@ const puntiInteresse = [
   </div>
 </Layout>
 
-<style>
-.filtro-btn {
-  background: white;
-  border: 1.5px solid var(--beige-scuro);
-  color: var(--testo-muted);
-}
-.filtro-btn.active {
-  background: var(--verde-bosco);
-  border-color: var(--verde-bosco);
+<style is:global>
+/* Globale perché i segni sulla mappa li crea lo script */
+.segno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
   color: white;
+  font: 700 12px/1 Georgia, serif;
 }
-.filtro-btn:hover:not(.active) {
-  border-color: var(--verde-salvia);
+.segno-sentiero { background: var(--verde-bosco); }
+.segno-rifugio { background: #1d4ed8; width: 18px; height: 18px; }
+.azione {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--verde-bosco);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
-.sentiero-card.nascosto { display: none; }
 </style>
 
-<script define:vars={{ sentieri, puntiInteresse }}>
-const coloriMarker = {
-  'Facile': '#16a34a',
-  'Medio': '#d97706',
-  'Impegnativo': '#dc2626',
-  'rifugio': '#3b82f6',
-  'storico': '#57534e',
-  'natura': '#10b981',
-};
-
+<script define:vars={{ sentieri, rifugi }}>
 function initMappa() {
   if (typeof L === 'undefined') { setTimeout(initMappa, 200); return; }
 
-  const mappa = L.map('mappa-civago').setView([44.265, 10.405], 13);
+  const conPartenza = sentieri.filter(s => s.lat);
+  const mappa = L.map('mappa-civago').fitBounds(conPartenza.map(s => [s.lat, s.lng]), { padding: [40, 40] });
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 18,
   }).addTo(mappa);
 
-  function makeIcon(color) {
-    return L.divIcon({
-      className: '',
-      html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.35)"></div>`,
-      iconSize: [14, 14],
-      iconAnchor: [7, 7],
-    });
+  const segni = {};
+  function aggiungi(p, classe, testo, lato, fumetto) {
+    segni[p.nome] = L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: '', html: `<div class="segno ${classe}">${testo}</div>`, iconSize: [lato, lato] }),
+      title: p.nome,
+      alt: p.nome,
+    }).addTo(mappa).bindPopup(fumetto);
   }
-
-  sentieri.forEach(s => {
-    const color = coloriMarker[s.difficolta] || '#555';
-    L.marker([s.lat, s.lng], { icon: makeIcon(color) })
-      .addTo(mappa)
-      .bindPopup(`<b>${s.id}. ${s.nome}</b><br><em>${s.difficolta}</em> · ${s.km} km · ${s.tempo}<br><small>${s.desc}</small>`);
-  });
-
-  puntiInteresse.forEach(p => {
-    const color = coloriMarker[p.tipo] || '#555';
-    L.marker([p.lat, p.lng], { icon: makeIcon(color) })
-      .addTo(mappa)
-      .bindPopup(`<b>📍 ${p.nome}</b><br><small>${p.desc}</small>`);
-  });
+  conPartenza.forEach(s => aggiungi(s, 'segno-sentiero', s.id, 26, `<b>${s.id}. ${s.nome}</b><br>${s.desc}`));
+  rifugi.forEach(r => aggiungi(r, 'segno-rifugio', '', 18, `<b>${r.nome}</b><br>${r.desc}`));
 
   document.querySelectorAll('.centramappa-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const lat = parseFloat(btn.dataset.lat || '0');
-      const lng = parseFloat(btn.dataset.lng || '0');
-      mappa.flyTo([lat, lng], 15, { duration: 1 });
-      const mapEl = document.getElementById('mappa-civago');
-      if (mapEl) window.scrollTo({ top: mapEl.offsetTop - 80, behavior: 'smooth' });
-    });
-  });
-
-  document.querySelectorAll('.filtro-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filtro = btn.dataset.filtro;
-      document.querySelectorAll('.sentiero-card').forEach(card => {
-        const diff = card.dataset.difficolta;
-        if (filtro === 'tutti' || diff === filtro) {
-          card.classList.remove('nascosto');
-        } else {
-          card.classList.add('nascosto');
-        }
-      });
+      const segno = segni[btn.dataset.nome];
+      document.getElementById('riquadro-mappa').scrollIntoView();
+      mappa.setView(segno.getLatLng(), 15);
+      segno.openPopup();
     });
   });
 }
